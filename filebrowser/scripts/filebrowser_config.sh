@@ -227,6 +227,17 @@ start_fb_process(){
 	fi
 }
 
+read_version(){
+	local version=$(filebrowser version 2>/dev/null | head -n 1 | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
+	if [ -z "${version}" ]; then
+		echo_date "❌获取FileBrowser内核版本号失败，请稍后重试！"
+		dbus set filebrowser_binary="未知"
+		return 1
+	fi
+	echo_date "🍭FileBrowser内核版本号为：${version}"
+	dbus set filebrowser_binary="${version}"
+}
+
 make_password(){
 	  if [ ! -f "${dbfile_save}" ]; then
     	echo_date "ℹ️检测到首次启动插件，生成用户和密码..."
@@ -399,13 +410,16 @@ start_fb (){
 	# 3. stop first
 	close_fb_process
 
-	# 4. check_config
+	# 4. read version
+	read_version
+
+	# 5. check_config
 	check_config
 
-	# 5. start process
+	# 6. start process
 	start_fb_process
 
-	# 6. open port
+	# 7. open port
 	if [ "${filebrowser_publicswitch}" == "1" ];then
 		close_port >/dev/null 2>&1
 		open_port

@@ -1,5 +1,10 @@
 KoolCenter FileBrower Changelog for HND platform
 ===========================================
+2.4.0
+   - update 使用新界面
+   - add    增加内核版本显示
+
+
 2.3.1
    - update 更新filebrower 二进制程序到 v2.63.23（ps:二进制作者已经停止更新）
 
